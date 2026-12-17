@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUSSEFELSAHS - Meso Planet</title>
+<style>body{background:#000;color:#fff;font-family:Arial;margin:0;text-align:center}.top{padding:25px;background:#0a2a4a}h1{margin:5px}.box{background:#111;margin:15px;padding:15px;border-radius:20px;border:1px solid #00A8FF;text-align:right;line-height:1.8;display:none}.box.show{display:block}.chat{background:#111;margin:15px;padding:15px;border-radius:20px;text-align:right;min-height:120px}input{width:88%;padding:14px;border-radius:15px;border:1px solid #00A8FF;background:#111;color:#fff}button{background:#00A8FF;border:none;color:#fff;padding:14px;margin:7px 0;border-radius:15px;width:88%;font-size:16px;font-weight:bold}.b2{background:#222;border:1px solid #00A8FF}</style>
+</head>
+<body>
+<div class="top"><div style="font-size:70px">🪐</div><h1>YOUSSEFELSAHS</h1><div>KAWKAB MESO - من كوكب تاني</div><div>DREAM • LEARN • ACHIEVE</div></div>
+<div class="chat" id="chat"><b>جارفيس:</b> اهلا يا ألفا، دوس على أي زرار تحت، وهيفتحلك القايمة بتاعته.</div>
+<input id="q" placeholder="اكتب هنا بالمصري...">
+<button onclick="ask()">اسأل جارفيس</button>
+<button class="b2" onclick="openMenu('ecole')">📚 ECOLE - افتح</button>
+<div class="box" id="ecole"><b>📚 ECOLE - 3 ثانوي أدبي</b><br>✅ فرنساوي: Comment tu t'appelles ؟<br>✅ انجليزي<br>✅ كيميا + فيزياء<br><button onclick="exam()">🎓 امتحني دلوقتي</button></div>
+<button class="b2" onclick="openMenu('lang')">🌍 LANGUES - افتح</button>
+<div class="box" id="lang"><b>🌍 LANGUES - 40 لغة</b><br>✅ فرنساوي - انجليزي - ألماني</div>
+<button class="b2" onclick="openMenu('garage')">🚗 GARAGE - افتح</button>
+<div class="box" id="garage"><b>🚗 GARAGE</b><br>✅ Lada 2107 - Black Matte<br>✅ Electric Blue - Benelli</div>
+<button class="b2" onclick="openMenu('free')">💰 FREELANCE - افتح</button>
+<div class="box" id="free"><b>💰 FREELANCE</b><br>✅ جرافيك ديزاين - شغل - كورة</div>
+<div style="padding:15px;color:#666;font-size:12px">Copyright © 2026 YOUSSEFELSAHS - All Rights Reserved</div>
+<script>
+function openMenu(id){let el=document.getElementById(id);let isOpen=el.classList.contains('show');document.querySelectorAll('.box').forEach(b=>b.classList.remove('show'));if(!isOpen){el.classList.add('show');}}
+function ask(){let q=document.getElementById('q').value;let c=document.getElementById('chat');if(!q)return;c.innerHTML+='<br><br><b>انت:</b> '+q;if(q.includes('امتحني')){exam();}else{c.innerHTML+='<br><b>جارفيس:</b> تمام يا ألفا، دوس على أي زرار تحت.';}document.getElementById('q').value='';}
+function exam(){document.getElementById('chat').innerHTML='<b>جارفيس - مقابلة المدرسة:</b><br>سؤال 1: Comment tu t’appelles ؟ يعني ايه؟';openMenu('ecole');}
+</script>
+</body>
+</html>
